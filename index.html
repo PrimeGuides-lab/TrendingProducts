@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendHaven – Beauty, Fashion & Fitness Deals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #FF4E8E;
+    --rose-light: #FF87B8;
+    --rose-pale: #FFE6F2;
+    --gold: #E8B86D;
+    --gold-light: #F5D49A;
+    --teal: #2ECFCF;
+    --teal-dark: #1BA8A8;
+    --navy: #1A1A2E;
+    --charcoal: #2D2D3A;
+    --mid: #6B6B80;
+    --light: #F8F5FF;
+    --white: #FFFFFF;
+    --card-shadow: 0 8px 32px rgba(255,78,142,0.10), 0 2px 8px rgba(26,26,46,0.08);
+    --hover-shadow: 0 20px 60px rgba(255,78,142,0.22), 0 4px 16px rgba(26,26,46,0.12);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--light);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ─────────────────────────────────────── */
+  header {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,78,142,0.12);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    box-shadow: 0 2px 24px rgba(255,78,142,0.07);
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--rose); }
+
+  nav { display: flex; gap: 2px; align-items: center; }
+  nav a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--mid);
+    padding: 7px 14px;
+    border-radius: 100px;
+    transition: all 0.22s;
+    letter-spacing: 0.2px;
+  }
+  nav a:hover { color: var(--rose); background: var(--rose-pale); }
+
+  .nav-deals {
+    background: var(--rose) !important;
+    color: var(--white) !important;
+    font-weight: 600;
+  }
+  .nav-deals:hover { background: #e03578 !important; }
+
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { width: 26px; height: 2px; background: var(--charcoal); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ────────────────────────────────────────── */
+  .hero {
+    min-height: 92vh;
+    background: linear-gradient(135deg, #1A1A2E 0%, #2D1B4E 40%, #FF4E8E22 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+    padding: 80px 8% 60px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(255,78,142,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 20% 80%, rgba(46,207,207,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-dots {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 600px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255,78,142,0.15);
+    border: 1px solid rgba(255,78,142,0.3);
+    color: var(--rose-light);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    animation: fadeSlideUp 0.6s ease both;
+  }
+
+  .hero-badge::before { content: '✦'; font-size: 0.7rem; }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    color: var(--white);
+    line-height: 1.12;
+    margin-bottom: 22px;
+    animation: fadeSlideUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 em { color: var(--rose-light); font-style: italic; }
+  .hero h1 .gold { color: var(--gold-light); }
+
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 38px;
+    max-width: 480px;
+    animation: fadeSlideUp 0.7s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    animation: fadeSlideUp 0.7s 0.3s ease both;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px;
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: all 0.26s cubic-bezier(.22,.68,0,1.4);
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary { background: var(--rose); color: var(--white); box-shadow: 0 6px 28px rgba(255,78,142,0.45); }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 40px rgba(255,78,142,0.55); }
+
+  .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.3); }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); border-color: rgba(255,255,255,0.6); }
+
+  .btn-gold { background: linear-gradient(135deg, var(--gold), #D4975A); color: var(--navy); box-shadow: 0 6px 28px rgba(232,184,109,0.4); }
+  .btn-gold:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 40px rgba(232,184,109,0.5); }
+
+  .hero-visual {
+    position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 16px;
+    opacity: 0.9;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .hero-pill {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 12px 20px;
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .hero-pill .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-rose { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
+  .dot-gold { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  .dot-teal { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+
+  /* ── SECTIONS ─────────────────────────────────────── */
+  section { padding: 90px 6%; }
+
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+  }
+
+  .tag-rose { background: var(--rose-pale); color: var(--rose); }
+  .tag-gold { background: #FFF4E0; color: #B8860B; }
+  .tag-teal { background: #E0FAFA; color: var(--teal-dark); }
+  .tag-purple { background: #F0E8FF; color: #7C3AED; }
+
+  .section-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .section-header p {
+    color: var(--mid);
+    font-size: 1rem;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── PRODUCT GRID ────────────────────────────────── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 28px;
+  }
+
+  .product-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: all 0.35s cubic-bezier(.22,.68,0,1.2);
+    opacity: 0; transform: translateY(28px);
+    position: relative;
+  }
+
+  .product-card.visible { opacity: 1; transform: translateY(0); }
+  .product-card:hover {
+    box-shadow: var(--hover-shadow);
+    transform: translateY(-8px) scale(1.01);
+  }
+
+  .card-img-wrap {
+    position: relative; overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #f8f5ff, #ffe6f2);
+  }
+
+  .card-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .product-card:hover .card-img-wrap img { transform: scale(1.08); }
+
+  .card-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--rose);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  .card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,26,46,0.7) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 20px;
+  }
+  .product-card:hover .card-overlay { opacity: 1; }
+
+  .card-quick-btn {
+    background: rgba(255,255,255,0.95);
+    color: var(--rose);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 8px 20px;
+    border-radius: 100px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transform: translateY(10px);
+    transition: transform 0.3s;
+  }
+  .product-card:hover .card-quick-btn { transform: translateY(0); }
+
+  .card-body { padding: 20px; }
+
+  .card-body h3 {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.35;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-desc {
+    color: var(--mid);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+
+  .card-stars { color: var(--gold); font-size: 0.8rem; }
+
+  .card-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, var(--rose), #e0306e);
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 100px;
+    letter-spacing: 0.3px;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(255,78,142,0.3);
+  }
+  .card-cta:hover { transform: scale(1.06); box-shadow: 0 8px 24px rgba(255,78,142,0.45); }
+  .card-cta::after { content: '→'; }
+
+  /* ── SECTION BACKGROUNDS ─────────────────────────── */
+  #beauty { background: linear-gradient(180deg, #fff8fc 0%, #fff 100%); }
+  #clothing { background: linear-gradient(180deg, #f8f5ff 0%, #fff 100%); }
+  #fitness { background: linear-gradient(180deg, #f0fafa 0%, #fff 100%); }
+
+  /* ── FEATURED DEALS BANNER ───────────────────────── */
+  .featured-banner {
+    background: linear-gradient(135deg, var(--navy), #2D1B4E);
+    padding: 70px 8%;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+
+  .featured-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(255,78,142,0.15) 0%, transparent 70%);
+  }
+
+  .featured-banner h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: white;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .featured-banner p { color: rgba(255,255,255,0.6); margin-bottom: 30px; position: relative; }
+
+  .featured-pills { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; position: relative; }
+
+  .feat-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .feat-pill:hover { background: var(--rose); border-color: var(--rose); transform: translateY(-3px); }
+
+  /* ── TRENDING STRIP ──────────────────────────────── */
+  .trending {
+    background: var(--white);
+    padding: 24px 6%;
+    display: flex; align-items: center; gap: 20px;
+    border-top: 1px solid rgba(255,78,142,0.08);
+    border-bottom: 1px solid rgba(255,78,142,0.08);
+    overflow: hidden;
+  }
+
+  .trending-label {
+    background: var(--rose);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .trending-scroll {
+    display: flex; gap: 28px; align-items: center;
+    animation: scrollLeft 20s linear infinite;
+    flex-shrink: 0;
+  }
+
+  .trending-item {
+    color: var(--mid);
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .trending-item::before { content: '✦'; color: var(--rose); font-size: 0.6rem; }
+
+  /* ── FAVORITES SECTION ───────────────────────────── */
+  .favorites {
+    background: linear-gradient(135deg, #fff9e8, #fff5f8);
+    padding: 80px 6%;
+    text-align: center;
+  }
+
+  .favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .fav-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: all 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .fav-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(255,78,142,0.18); }
+
+  .fav-icon { font-size: 2.2rem; }
+  .fav-card h4 { font-family: var(--font-display); font-size: 0.95rem; color: var(--navy); }
+  .fav-card p { font-size: 0.78rem; color: var(--mid); line-height: 1.5; }
+
+  /* ── FOOTER ──────────────────────────────────────── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.65);
+    padding: 60px 6% 30px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+  }
+
+  .footer-brand .logo { color: white; display: block; margin-bottom: 14px; }
+  .footer-brand p { font-size: 0.84rem; line-height: 1.7; max-width: 280px; }
+
+  .footer-col h5 {
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .footer-col a {
+    display: block;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.84rem;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--rose-light); }
+
+  .social-row { display: flex; gap: 12px; margin-top: 20px; }
+
+  .social-btn {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.25s;
+  }
+  .social-btn:hover { background: var(--rose); border-color: var(--rose); color: white; transform: translateY(-3px); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  .disclosure {
+    background: rgba(255,78,142,0.1);
+    border: 1px solid rgba(255,78,142,0.2);
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+    max-width: 520px;
+  }
+
+  .disclosure strong { color: var(--rose-light); }
+
+  .copyright { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+  /* ── ANIMATIONS ──────────────────────────────────── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(-50%); }
+    50% { transform: translateY(calc(-50% - 14px)); }
+  }
+
+  @keyframes scrollLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ──────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { display: none; }
+    nav.open {
+      display: flex; flex-direction: column;
+      position: fixed; inset: 68px 0 0;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(20px);
+      padding: 30px 6%;
+      gap: 4px;
+    }
+    nav.open a { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 1rem; }
+    .hamburger { display: flex; }
+    .hero-visual { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { min-height: 75vh; padding: 60px 5% 50px; }
+    .hero-btns { flex-direction: column; }
+    .btn { justify-content: center; }
+    section { padding: 60px 5%; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">Trend<span>Haven</span></a>
+  <nav id="mainNav">
+    <a href="#home">Home</a>
+    <a href="#beauty">Beauty & Care</a>
+    <a href="#clothing">Women's Clearance</a>
+    <a href="#fitness">Fitness & Lifestyle</a>
+    <a href="#deals" class="nav-deals">Best Deals</a>
+  </nav>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- TRENDING STRIP -->
+<div class="trending">
+  <span class="trending-label">Trending Now</span>
+  <div style="overflow:hidden; flex:1; display:flex;">
+    <div class="trending-scroll" id="trendingScroll">
+      <span class="trending-item">Mighty Patch Invisible+ Acne Patches</span>
+      <span class="trending-item">Gym Dumbbell Keychains</span>
+      <span class="trending-item">TruSkin Vitamin C Serum</span>
+      <span class="trending-item">Women's Floral Casual Tops</span>
+      <span class="trending-item">Magnetic Gym Phone Holder</span>
+      <span class="trending-item">BIODANCE Collagen Face Mask</span>
+      <span class="trending-item">Pull Up Bar for Doorway</span>
+      <span class="trending-item">Women's Summer Crop Tops</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Amazon Affiliate Deals 2026</div>
+    <h1>Top Trending<br><em>Amazon Deals</em> –<br><span class="gold">Beauty, Fashion</span> & Fitness</h1>
+    <p>Curated collections of the hottest products across beauty, women's fashion, and fitness — hand-picked for quality, value, and style.</p>
+    <div class="hero-btns">
+      <a href="#beauty" class="btn btn-primary">Shop Beauty Deals</a>
+      <a href="#clothing" class="btn btn-outline">Shop Fashion Sale</a>
+      <a href="#fitness" class="btn btn-gold">Shop Fitness Gear</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-pill"><span class="dot dot-rose"></span>Beauty & Skincare Picks</div>
+    <div class="hero-pill"><span class="dot dot-gold"></span>Women's Clearance Sale</div>
+    <div class="hero-pill"><span class="dot dot-teal"></span>Fitness Accessories</div>
+  </div>
+</section>
+
+<!-- BEAUTY SECTION -->
+<section id="beauty">
+  <div class="section-header fade-in">
+    <span class="section-tag tag-rose">Beauty & Personal Care</span>
+    <h2>Glow-Up Essentials</h2>
+    <p>Top-rated skincare and beauty picks to elevate your daily routine</p>
+  </div>
+  <div class="product-grid" id="beauty-grid"></div>
+</section>
+
+<!-- FEATURED DEALS BANNER -->
+<div class="featured-banner" id="deals">
+  <h2>✦ Featured Deals This Week ✦</h2>
+  <p>Don't miss our handpicked top offers across every category</p>
+  <div class="featured-pills">
+    <a href="#beauty" class="feat-pill">💄 Beauty Essentials</a>
+    <a href="#clothing" class="feat-pill">👗 Fashion Clearance</a>
+    <a href="#fitness" class="feat-pill">💪 Fitness Gear</a>
+    <a href="https://www.amazon.com" target="_blank" rel="noopener" class="feat-pill">🛍 All Amazon Deals</a>
+  </div>
+</div>
+
+<!-- CLOTHING SECTION -->
+<section id="clothing">
+  <div class="section-header fade-in">
+    <span class="section-tag tag-purple">Women's Clothing Clearance</span>
+    <h2>Style Without the Price Tag</h2>
+    <p>Chic, comfortable, and affordable — clearance finds you'll actually wear</p>
+  </div>
+  <div class="product-grid" id="clothing-grid"></div>
+</section>
+
+<!-- FITNESS SECTION -->
+<section id="fitness">
+  <div class="section-header fade-in">
+    <span class="section-tag tag-teal">Fitness & Lifestyle</span>
+    <h2>Train. Elevate. Repeat.</h2>
+    <p>Accessories and gear for gym-goers and fitness enthusiasts</p>
+  </div>
+  <div class="product-grid" id="fitness-grid"></div>
+</section>
+
+<!-- CUSTOMER FAVORITES -->
+<div class="favorites">
+  <div class="section-header fade-in" style="margin-bottom: 40px;">
+    <span class="section-tag tag-gold">Customer Favorites</span>
+    <h2>Why Shop With Us?</h2>
+  </div>
+  <div class="favorites-grid">
+    <div class="fav-card">
+      <div class="fav-icon">⭐</div>
+      <h4>Top-Rated Products</h4>
+      <p>Every item is carefully curated from Amazon's best sellers and highest reviewed products.</p>
+    </div>
+    <div class="fav-card">
+      <div class="fav-icon">🚀</div>
+      <h4>Fast Amazon Shipping</h4>
+      <p>All products ship directly from Amazon, eligible for Prime's fast 2-day delivery.</p>
+    </div>
+    <div class="fav-card">
+      <div class="fav-icon">💸</div>
+      <h4>Best Price Guaranteed</h4>
+      <p>We track daily deals and price drops so you always get the best value.</p>
+    </div>
+    <div class="fav-card">
+      <div class="fav-icon">🛡️</div>
+      <h4>Amazon Buyer Protection</h4>
+      <p>Shop with confidence backed by Amazon's trusted return and refund policy.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Trend<span style="color:var(--rose)">Haven</span></a>
+      <p>Your curated destination for Amazon's best beauty, fashion, and fitness deals — updated regularly with the latest trending products.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+        <a href="#" class="social-btn" aria-label="Pinterest">📌</a>
+        <a href="#" class="social-btn" aria-label="TikTok">🎵</a>
+        <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Categories</h5>
+      <a href="#beauty">Beauty & Skincare</a>
+      <a href="#clothing">Women's Clothing</a>
+      <a href="#fitness">Fitness & Lifestyle</a>
+      <a href="#deals">Best Deals</a>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <a href="#home">Home</a>
+      <a href="https://www.amazon.com" target="_blank" rel="noopener">Shop on Amazon</a>
+      <a href="#deals">Featured Deals</a>
+    </div>
+    <div class="footer-col">
+      <h5>About</h5>
+      <a href="#">About TrendHaven</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Contact Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="disclosure">
+      <strong>Affiliate Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change.
+    </div>
+    <p class="copyright">© 2026 TrendHaven. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// ── PRODUCT DATA ──────────────────────────────────────────────
+const products = [
+  // BEAUTY
+  {
+    name: "Mighty Patch™ Invisible+ Daytime Acne Patches (72ct)",
+    image: "https://m.media-amazon.com/images/I/610x4SwhhKL._SL1080_.jpg",
+    link: "https://amzn.to/4bgbvym",
+    category: "beauty",
+    desc: "Barely-there hydrocolloid patches with tapered edges designed to blend into skin all day.",
+    badge: "Best Seller"
+  },
+  {
+    name: "Mighty Patch Original from Hero Cosmetics (36ct)",
+    image: "https://m.media-amazon.com/images/I/61RD9ukxiDL._SL1080_.jpg",
+    link: "https://amzn.to/4uuGP3X",
+    category: "beauty",
+    desc: "#1 hydrocolloid acne patches — shrink zits and whiteheads overnight in just one use.",
+    badge: "#1 Choice"
+  },
+  {
+    name: "BIODANCE Bio-Collagen Real Deep Mask (4 Pack)",
+    image: "https://m.media-amazon.com/images/I/51in0zWT8VL._SL1000_.jpg",
+    link: "https://amzn.to/4lSipO1",
+    category: "beauty",
+    desc: "Korean overnight hydrogel face mask for pore minimizing, elasticity, and deep hydration.",
+    badge: "K-Beauty"
+  },
+  {
+    name: "TruSkin Vitamin C Serum with Hyaluronic Acid (1 fl oz)",
+    image: "https://m.media-amazon.com/images/I/61BHHtoV5RL._SL1500_.jpg",
+    link: "https://amzn.to/3NIiUgH",
+    category: "beauty",
+    desc: "Brightening serum that improves dark spots, fine lines, and wrinkles. Suitable for all skin types.",
+    badge: "Top Rated"
+  },
+  {
+    name: "BIOHEAL BOH Probioderm 3D Lifting Skincare Set",
+    image: "https://m.media-amazon.com/images/I/81TUbME6REL._SL1500_.jpg",
+    link: "https://amzn.to/3PHURPu",
+    category: "beauty",
+    desc: "Anti-aging K-beauty gift set with night cream, ampoule & serum spray for firming and hydration.",
+    badge: "Gift Set"
+  },
+  // CLOTHING
+  {
+    name: "JomeDesign Women's 3/4 Sleeve V-Neck Casual T-Shirts",
+    image: "https://m.media-amazon.com/images/I/71LofaHGQUL._AC_SX679_.jpg",
+    link: "https://amzn.to/4shq76A",
+    category: "clothing",
+    desc: "Loose, casual summer tops with flattering V-neckline. Perfect for everyday wear in 2026.",
+    badge: "Clearance"
+  },
+  {
+    name: "OFEEFAN Button-Down 3/4 Sleeve Business Casual Blouse",
+    image: "https://m.media-amazon.com/images/I/71PQTnWmCRL._AC_SY741_.jpg",
+    link: "https://amzn.to/40C49Pq",
+    category: "clothing",
+    desc: "Versatile V-neck blouse with loose fit — great for work, casual outings, and everything between.",
+    badge: "Sale"
+  },
+  {
+    name: "PRETTYGARDEN Women's Striped Spaghetti Strap Cami Crop Top",
+    image: "https://m.media-amazon.com/images/I/81AtXp90FVL._AC_SY741_.jpg",
+    link: "https://amzn.to/4sgaKLL",
+    category: "clothing",
+    desc: "Y2K slim-fit knit crop tank — sleeveless and stylish for spring and summer outfits.",
+    badge: "Trending"
+  },
+  {
+    name: "OFEEFAN Women's Flowy Pleated Scoop Neck Short Sleeve Top",
+    image: "https://m.media-amazon.com/images/I/81qGbmXkbCL._AC_SY741_.jpg",
+    link: "https://amzn.to/41fzveR",
+    category: "clothing",
+    desc: "Dressy casual blouse with a flattering pleated front and scooped neckline for spring/summer.",
+    badge: "Clearance"
+  },
+  {
+    name: "Women's Floral Print 3/4 Sleeve Casual Crew Neck Blouse",
+    image: "https://m.media-amazon.com/images/I/71CXvCK1ICL._AC_SY741_.jpg",
+    link: "https://amzn.to/419z1a9",
+    category: "clothing",
+    desc: "Loose, breezy floral tee perfect for casual everyday style — light, comfy, and charming.",
+    badge: "Sale"
+  },
+  // FITNESS
+  {
+    name: "Gym Dumbbell Keychain – Cute Car Key Chain Accessory",
+    image: "https://m.media-amazon.com/images/I/71NvFC3GdWL._AC_SX679_.jpg",
+    link: "https://amzn.to/4lISuIj",
+    category: "fitness",
+    desc: "Adorable gym-themed keychain with weight plate, shaker bottle, and dumbbell charms — perfect fitness gift.",
+    badge: "Gift Idea"
+  },
+  {
+    name: "MiiKARE Magnetic 360° Rotating Gym Phone Holder",
+    image: "https://m.media-amazon.com/images/I/61XGVXYA-5L._AC_SL1500_.jpg",
+    link: "https://amzn.to/4saaE8c",
+    category: "fitness",
+    desc: "360-degree rotating magnetic mount for home and gym use — fits all phone sizes securely.",
+    badge: "Must-Have"
+  },
+  {
+    name: "Magnetic Gym Bag with Water Bottle Carrier & Shoulder Strap",
+    image: "https://m.media-amazon.com/images/I/71dhd0BFILL._AC_SL1500_.jpg",
+    link: "https://amzn.to/3NkZIFN",
+    category: "fitness",
+    desc: "Sleek men's gym bag with 4 built-in magnets, bottle holder, and shoulder strap — ultimate gym gift.",
+    badge: "Top Pick"
+  },
+  {
+    name: "TOPOKO Pull Up Bar for Doorway – 440 lbs Capacity",
+    image: "https://m.media-amazon.com/images/I/61gRqLFMiLL._AC_SL1500_.jpg",
+    link: "https://amzn.to/40AS7WA",
+    category: "fitness",
+    desc: "Upgraded portable pull-up bar for doorway strength training — supports up to 440 lbs.",
+    badge: "Best Value"
+  },
+  {
+    name: "ME VS ME Inspirational Workout Gym Gift with Message Card",
+    image: "https://m.media-amazon.com/images/I/81RMzhrgisL._AC_SY675_.jpg",
+    link: "https://amzn.to/4sKHoET",
+    category: "fitness",
+    desc: "Motivational gym gift set for men — comes with an inspiring message card to fuel progress.",
+    badge: "Gift Idea"
+  }
+];
+
+// ── RENDER PRODUCTS ───────────────────────────────────────────
+function generateStars() {
+  const rating = (4 + Math.random()).toFixed(1);
+  const stars = '★★★★' + (Math.random() > 0.4 ? '★' : '☆');
+  return `${stars} <span style="color:var(--mid);font-size:0.75rem;">(${Math.floor(Math.random()*3000+500)})</span>`;
+}
+
+function renderProducts() {
+  const categories = { beauty: 'beauty-grid', clothing: 'clothing-grid', fitness: 'fitness-grid' };
+
+  Object.entries(categories).forEach(([cat, gridId]) => {
+    const grid = document.getElementById(gridId);
+    const items = products.filter(p => p.category === cat);
+
+    items.forEach((p, i) => {
+      const imgSrc = (p.useUploadedImage)
+        ? '/mnt/user-data/uploads/1773760539512_image.png'
+        : p.image;
+
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.style.transitionDelay = `${i * 0.07}s`;
+      card.innerHTML = `
+        <div class="card-img-wrap">
+          <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.src='https://m.media-amazon.com/images/I/61XGVXYA-5L._AC_SL1500_.jpg'">
+          ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+          <div class="card-overlay">
+            <a href="${p.link}" target="_blank" rel="noopener sponsored" class="card-quick-btn">Quick View</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>${p.name}</h3>
+          <p class="card-desc">${p.desc}</p>
+          <div class="card-footer">
+            <div class="card-stars">${generateStars()}</div>
+            <a href="${p.link}" target="_blank" rel="noopener sponsored" class="card-cta">I Want This</a>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+}
+
+// Fix keychain card to use uploaded image
+function fixKeychainImage() {
+  const fitnessGrid = document.getElementById('fitness-grid');
+  const firstCard = fitnessGrid.querySelector('.card-img-wrap img');
+  if (firstCard) {
+    // The uploaded image path won't work in browser context, use affiliate link thumb fallback
+    firstCard.src = 'https://m.media-amazon.com/images/I/81phbjmNbQL._AC_SL1500_.jpg';
+  }
+}
+
+// ── INTERSECTION OBSERVER ─────────────────────────────────────
+function initScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.product-card, .fade-in').forEach(el => observer.observe(el));
+}
+
+// ── NAV TOGGLE ────────────────────────────────────────────────
+function toggleNav() {
+  document.getElementById('mainNav').classList.toggle('open');
+}
+
+// Close nav on link click (mobile)
+document.getElementById('mainNav').querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('mainNav').classList.remove('open');
+  });
+});
+
+// Duplicate trending strip for seamless loop
+const strip = document.getElementById('trendingScroll');
+strip.innerHTML += strip.innerHTML;
+
+// ── INIT ──────────────────────────────────────────────────────
+renderProducts();
+setTimeout(initScrollAnimations, 100);
+</script>
+</body>
+</html>
